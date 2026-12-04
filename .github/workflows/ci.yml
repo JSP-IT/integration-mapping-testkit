@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Build and verification only. This workflow never publishes artifacts to a registry or deploys anything.
+jobs:
+  wrapper:
+    name: Validate Gradle wrapper
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+  test:
+    name: Test (${{ matrix.os }}, JDK ${{ matrix.java }})
+    needs: wrapper
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        java: ["17", "21"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            ${{ matrix.java }}
+      - name: Build and test
+        shell: bash
+        run: ./gradlew --no-daemon build
+      - name: Run the example suites with the installed CLI
+        shell: bash
+        run: |
+          set -eu
+          ./gradlew --no-daemon -q installDist
+          bin=build/install/mapping-testkit/bin/mapping-testkit
+          "$bin" --version
+          "$bin" check examples/*/mapping.json
+          "$bin" test examples/*/suite.json --junit build/example-junit.xml
+          grep -q 'tests="9" failures="0" errors="0"' build/example-junit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && matrix.os == 'ubuntu-latest' && matrix.java == '21'
+        with:
+          name: test-reports
+          path: |
+            build/test-results/test/*.xml
+            build/example-junit.xml
+          if-no-files-found: warn
+          retention-days: 14

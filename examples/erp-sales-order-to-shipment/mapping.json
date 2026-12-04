@@ -1,0 +1,27 @@
+{
+  "format": "jsp-mapping/1",
+  "name": "Synthetic ERP sales order to warehouse shipment",
+  "fields": [
+    { "target": "shipment.reference", "source": "order.orderNo", "transform": [{ "op": "trim" }, { "op": "uppercase" }] },
+    { "target": "shipment.shipDate", "source": "order.deliveryDate", "transform": [{ "op": "date", "from": "dd.MM.yyyy", "to": "yyyy-MM-dd" }] },
+    { "target": "shipment.createdAt", "source": "order.createdLocal",
+      "transform": [{ "op": "datetime", "from": "dd.MM.yyyy HH:mm", "zone": "Europe/Helsinki", "targetZone": "UTC" }] },
+    { "target": "shipment.recipient.customerNumber", "source": "order.customer.id", "transform": [{ "op": "toString" }] },
+    { "target": "shipment.recipient.name", "source": "order.customer.name", "transform": [{ "op": "trim" }, { "op": "maxLength", "length": 35, "onOverflow": "truncate" }] },
+    { "target": "shipment.recipient.country", "source": "order.delivery.country",
+      "transform": [{ "op": "map", "values": { "FIN": "FI", "SWE": "SE", "NOR": "NO", "EST": "EE" } }] },
+    { "target": "shipment.items", "each": {
+        "source": "order.lines",
+        "maxItems": 500,
+        "fields": [
+          { "target": "sku", "source": "itemCode", "transform": [{ "op": "trim" }, { "op": "uppercase" }] },
+          { "target": "quantity", "source": "qty", "transform": [{ "op": "toNumber" }, { "op": "decimal", "scale": 0, "rounding": "UNNECESSARY" }] },
+          { "target": "unitPrice", "source": "unitPriceCents", "transform": [{ "op": "divide", "by": "100", "scale": 2, "rounding": "UNNECESSARY" }] }
+        ]
+    } },
+    { "target": "shipment.totalAmount", "source": "order.totalCents", "transform": [{ "op": "divide", "by": "100", "scale": 2, "rounding": "UNNECESSARY" }] },
+    { "target": "shipment.currency", "constant": "EUR" },
+    { "target": "shipment.carrier", "source": "order.delivery.carrier", "whenMissing": "default", "default": "POSTI" },
+    { "target": "shipment.notes", "source": "order.notes", "whenMissing": "omit", "whenNull": "omit" }
+  ]
+}

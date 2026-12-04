@@ -1,0 +1,12 @@
+{
+  "shipment": {
+    "reference": "SO-000124",
+    "shipDate": "2026-07-02",
+    "createdAt": "2026-06-30T20:15:00Z",
+    "recipient": { "customerNumber": "C-7", "name": "Synthetic Customer With A Very Long", "country": "SE" },
+    "items": [],
+    "totalAmount": 0.00,
+    "currency": "EUR",
+    "carrier": "POSTI"
+  }
+}

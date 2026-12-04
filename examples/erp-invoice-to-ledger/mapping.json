@@ -1,0 +1,13 @@
+{
+  "format": "jsp-mapping/1",
+  "name": "Synthetic ERP invoice to ledger entry",
+  "fields": [
+    { "target": "entry.documentNumber", "source": "invoice.number", "transform": [{ "op": "toString" }, { "op": "replace", "from": "/", "to": "-" }] },
+    { "target": "entry.postingTime", "source": "invoice.postedAt", "transform": [{ "op": "datetime", "zone": "Europe/Helsinki", "targetZone": "Europe/Helsinki" }] },
+    { "target": "entry.account", "source": "invoice.type", "transform": [{ "op": "map", "values": { "SALE": "3000", "CREDIT": "3010" }, "otherwise": "default", "default": "3999" }] },
+    { "target": "entry.netAmount", "source": "invoice.net", "transform": [{ "op": "decimal", "scale": 2, "rounding": "HALF_EVEN" }] },
+    { "target": "entry.vatAmount", "source": "invoice.net", "transform": [{ "op": "multiply", "by": "0.255" }, { "op": "decimal", "scale": 2, "rounding": "HALF_EVEN" }] },
+    { "target": "entry.costCenter", "source": "invoice.costCenter", "whenMissing": "null", "whenNull": "keep" },
+    { "target": "entry.reference", "source": "invoice.reference", "whenMissing": "error", "whenNull": "error" }
+  ]
+}

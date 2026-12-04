@@ -1,0 +1,12 @@
+{
+  "order": {
+    "orderNo": "SO-000124",
+    "deliveryDate": "02.07.2026",
+    "createdLocal": "30.06.2026 23:15",
+    "customer": { "id": "C-7", "name": "Synthetic Customer With A Very Long Registered Company Name Ltd" },
+    "delivery": { "country": "SWE" },
+    "lines": [],
+    "totalCents": 0,
+    "notes": null
+  }
+}
