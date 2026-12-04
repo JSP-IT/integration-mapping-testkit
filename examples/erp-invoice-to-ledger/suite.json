@@ -1,0 +1,11 @@
+{
+  "format": "jsp-mapping-suite/1",
+  "name": "ERP invoice to ledger entry",
+  "mapping": "mapping.json",
+  "compare": { "numbers": "exact" },
+  "cases": [
+    { "name": "sale posted after the switch to summer time", "input": "cases/sale.input.json", "expected": "cases/sale.expected.json" },
+    { "name": "unknown type, numeric number, missing cost centre, winter time", "input": "cases/other-type.input.json", "expected": "cases/other-type.expected.json" },
+    { "name": "null reference is rejected", "input": "cases/null-reference.input.json", "expectErrors": ["null-value"] }
+  ]
+}

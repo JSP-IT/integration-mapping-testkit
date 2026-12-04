@@ -1,0 +1,16 @@
+{
+  "shipment": {
+    "reference": "SO-000123",
+    "shipDate": "2026-12-15",
+    "createdAt": "2026-12-04T07:30:00Z",
+    "recipient": { "customerNumber": "40042", "name": "Example Oy", "country": "FI" },
+    "items": [
+      { "sku": "ABC-1001", "quantity": 2, "unitPrice": 19.90 },
+      { "sku": "XYZ-2002", "quantity": 1, "unitPrice": 5.00 }
+    ],
+    "totalAmount": 44.80,
+    "currency": "EUR",
+    "carrier": "DHL",
+    "notes": "Leave at the loading dock"
+  }
+}

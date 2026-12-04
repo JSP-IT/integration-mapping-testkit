@@ -1,0 +1,29 @@
+{
+  "order": {
+    "orderNo": " so-000123 ",
+    "deliveryDate": "15.12.2026",
+    "createdLocal": "04.12.2026 09:30",
+    "customer": {
+      "id": 40042,
+      "name": "  Example Oy  "
+    },
+    "delivery": {
+      "country": "FIN",
+      "carrier": "DHL"
+    },
+    "lines": [
+      {
+        "itemCode": "abc-1001",
+        "qty": "2",
+        "unitPriceCents": 1990
+      },
+      {
+        "itemCode": "xyz-2002",
+        "qty": "1",
+        "unitPriceCents": 500
+      }
+    ],
+    "totalCents": 4480.5,
+    "notes": "Leave at the loading dock"
+  }
+}

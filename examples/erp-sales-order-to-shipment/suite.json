@@ -1,0 +1,14 @@
+{
+  "format": "jsp-mapping-suite/1",
+  "name": "ERP sales order to shipment",
+  "mapping": "mapping.json",
+  "compare": { "numbers": "exact" },
+  "cases": [
+    { "name": "complete order", "input": "cases/basic.input.json", "expected": "cases/basic.expected.json" },
+    { "name": "defaults, truncation, null notes and summer time", "input": "cases/defaults.input.json", "expected": "cases/defaults.expected.json" },
+    { "name": "unknown country code is rejected", "input": "cases/unknown-country.input.json", "expectErrors": ["unmapped-value"] },
+    { "name": "impossible date is rejected", "input": "cases/invalid-date.input.json", "expectErrors": ["invalid-date"] },
+    { "name": "missing order number is rejected", "input": "cases/missing-order-number.input.json", "expectErrors": ["missing-field"] },
+    { "name": "fractional cents need rounding", "input": "cases/fractional-cents.input.json", "expectErrors": ["rounding-required"] }
+  ]
+}
