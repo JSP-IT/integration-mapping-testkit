@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The project follows [Se
 
 ## [Unreleased]
 
+### Added
+
+- CI writes the resolved runtime dependencies to a `gradle.lockfile` and checks them for known vulnerabilities with OSV-Scanner.
+
 ## [0.1.0]
 
 First release.
