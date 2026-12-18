@@ -19,7 +19,7 @@ internal const val EXIT_OK = 0
 internal const val EXIT_FAILED = 1
 internal const val EXIT_USAGE = 2
 
-private const val VERSION = "0.1.0"
+private const val VERSION = "0.1.1"
 
 private val usage = """
     Usage:

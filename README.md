@@ -23,7 +23,7 @@ Or build from source:
 build/install/mapping-testkit/bin/mapping-testkit --version
 ```
 
-To use the library from Gradle, build the jar (`./gradlew jar`) and add it, plus `com.fasterxml.jackson.core:jackson-databind:2.23.0`, to your test dependencies.
+To use the library from Gradle, build the jar (`./gradlew jar`) and add it, plus `com.fasterxml.jackson.core:jackson-databind:2.23.1`, to your test dependencies.
 
 ## A mapping
 

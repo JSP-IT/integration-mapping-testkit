@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The project follows [Se
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Changed
+
+- Updated jackson-databind to 2.23.1 (with jackson-core 2.23.1). No changes in behaviour, mapping results or reports.
+- Build: Gradle wrapper 9.9.4 and the CI's wrapper validation action 6.5.0.
+
 ### Added
 
 - CI writes the resolved runtime dependencies to a `gradle.lockfile` and checks them for known vulnerabilities with OSV-Scanner.
@@ -25,5 +32,6 @@ First release.
 - Two synthetic ERP example suites.
 - CI on Linux, Windows and macOS with JDK 17 and 21.
 
-[Unreleased]: https://github.com/JSP-IT/integration-mapping-testkit/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/JSP-IT/integration-mapping-testkit/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/JSP-IT/integration-mapping-testkit/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JSP-IT/integration-mapping-testkit/releases/tag/v0.1.0
