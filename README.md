@@ -3,6 +3,7 @@
 [![CI](https://github.com/JSP-IT/integration-mapping-testkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JSP-IT/integration-mapping-testkit/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/JSP-IT/integration-mapping-testkit)](https://github.com/JSP-IT/integration-mapping-testkit/releases)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Kotlin](https://img.shields.io/badge/Kotlin-JVM%2017-7F52FF?logo=kotlin&logoColor=white)
 
 A Kotlin/JVM toolkit for **deterministic tests of integration field mappings**. You declare how fields of a source message (for example an ERP export) map to a target message, then test that mapping with JSON input and expected-output fixtures. Results come as a readable diff and as JUnit XML.
 
